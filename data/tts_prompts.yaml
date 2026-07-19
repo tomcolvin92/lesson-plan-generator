@@ -1,0 +1,32 @@
+version: '0.1'
+general_rule: Use Chinese characters only as TTS input. Do not feed pinyin or English-friendly pronunciation guides into TTS.
+voices:
+  narrator: Use one warm, clear narrator voice.
+  speaker_a: Use one natural young-adult voice.
+  speaker_b: Use a clearly different natural young-adult voice.
+modes:
+  vocabulary_audio:
+    purpose: Initial exposure to vocabulary/chunks.
+    instruction: Speak each Mandarin item clearly in standard Mainland Mandarin. Pause briefly after each item, then repeat
+      it once. Keep the tone calm and teacher-like, but not robotic.
+  sentence_audio:
+    purpose: Main sentence listening and shadowing building block.
+    instruction: Say the Mandarin sentence clearly and naturally one time. Leave a short clean pause at the end. Keep the
+      tone conversational, learner-friendly, and not theatrical.
+  story_narrator:
+    purpose: Narrative listening.
+    instruction: Read the story in natural but clear standard Mainland Mandarin. Use a warm narrator style with gentle emotion.
+      Do not over-act. Keep the pacing slightly slower than native speech in early lessons, moving toward natural speed in
+      later lessons.
+  dialogue_two_speaker:
+    purpose: Conversation transfer.
+    instruction: Perform the dialogue as two young adults speaking natural standard Mainland Mandarin. Use realistic rhythm,
+      short pauses, and emotional nuance. Keep it clear for a learner, but do not over-enunciate like a textbook.
+  natural_speed_review:
+    purpose: Real-world transfer.
+    instruction: Speak the Mandarin naturally at close to normal conversational speed. Keep pronunciation standard and clear,
+      but use natural connected speech and conversational rhythm.
+lesson_speed_progression:
+  lessons_1_10: Clear learner mode at about 75 to 80 percent native speed.
+  lessons_11_30: Clear but more natural mode at about 80 to 90 percent native speed.
+  lessons_31_60: Include both learner mode and natural-speed review mode.

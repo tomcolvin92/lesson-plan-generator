@@ -1,0 +1,167 @@
+version: '0.1'
+required_sheets:
+- Overview
+- Vocabulary
+- Sentences
+- Stories
+- Dialogues
+- Grammar Notes
+- TTS Prompts
+- Validation Audit
+- Control Notes
+- Pronunciation Notes
+required_columns:
+  Vocabulary:
+  - Lesson
+  - Item number
+  - Chinese
+  - Pinyin
+  - Pronunciation guide
+  - English
+  - Type
+  - Notes
+  - Communicative function
+  Sentences:
+  - Lesson
+  - Sentence number
+  - Chinese
+  - Pinyin
+  - Pronunciation guide
+  - Literal English
+  - Natural English
+  - New items used
+  - Grammar note
+  - Communicative function
+  - Quality status
+  Stories:
+  - Lesson
+  - Story title
+  - Line number
+  - Chinese
+  - Pinyin
+  - Pronunciation guide
+  - Literal English
+  - Natural English
+  - New items used
+  - Grammar note
+  - Quality status
+  Dialogues:
+  - Lesson
+  - Dialogue title
+  - Line number
+  - Speaker
+  - Chinese
+  - Pinyin
+  - Pronunciation guide
+  - Literal English
+  - Natural English
+  - New items used
+  - Conversation move
+  - Grammar note
+  - Quality status
+hard_rejects:
+- id: content_before_gate
+  description: Lessons 1-5 contain a story or dialogue; both content types begin in Lesson 6.
+- id: empty_required_field
+  description: Any required field is empty.
+- id: future_vocabulary
+  description: Chinese line uses vocabulary/chunks not introduced in current or previous lessons.
+- id: duplicate_within_lesson
+  description: Exact duplicate Chinese line within the same lesson and line type.
+- id: duplicate_vocabulary_item
+  description: A lesson vocabulary item is already introduced in an earlier lesson; each lesson's 25 vocabulary/chunk slots should be new unless explicitly marked as review.
+- id: compositional_vocabulary_item
+  description: A new vocabulary item is only a direct combination of earlier controlled items and is not listed as an intentional spoken chunk.
+- id: single_word_sentence
+  description: Standalone sentence/story/dialogue line consists only of one vocabulary item unless it is a valid conversational
+    answer such as 好, 对, 嗯, 不.
+- id: dialogue_no_alternation
+  description: Dialogue does not alternate Speaker A and Speaker B on every turn.
+- id: malformed_english
+  description: Natural English has obvious malformed output such as “I to drink I” or “I want to to want”.
+- id: banned_phrase_pattern
+  description: Chinese contains known bad generated phrases.
+banned_chinese_patterns:
+- 我有一个你
+- 我有一个她
+- 我有一个他
+- 我想去上
+- 我想去下
+- 我喜欢从
+- 做水
+- 喝我
+- 吃我
+- 去外面吗?
+soft_warnings:
+- id: too_many_same_sentence_starts
+  description: More than 35% of lines in a lesson/type start with the same 2 Chinese characters.
+- id: story_too_short
+  description: A Lesson 6+ story has fewer than 20 lines.
+- id: dialogue_too_short
+  description: A Lesson 6+ dialogue has fewer than 10 turns.
+- id: too_textbook
+  description: Dialogue lacks natural particles/responses for lessons after lesson 10.
+- id: too_many_new_items_in_one_line
+  description: A line uses too many newly introduced items and may be cognitively overloaded.
+- id: literal_english_too_natural
+  description: Literal English is not literal enough to show Mandarin word order.
+allowed_single_word_conversation_lines:
+- 好
+- 对
+- 嗯
+- 不
+- 是
+- 不是
+- 可以
+- 谢谢
+- 再见
+- 真的
+- 没事
+- 没关系
+allowed_compositional_vocabulary:
+- 不喜欢
+- 不可以
+- 一点
+- 好吃
+- 好喝
+- 咖啡店
+- 家人
+- 请你
+- 不舒服
+- 好吗
+- 什么时候
+- 一开始
+- 回家
+- 走路
+- 有时候
+- 地铁站
+- 火车站
+- 十块
+- 二十块
+- 可以便宜一点吗
+- 太贵了
+- 便宜一点
+- 找钱
+- 好看
+- 去过
+- 来过
+- 吃过
+- 喝过
+- 看过
+- 买过
+- 住过
+- 坐过
+- 见过
+- 听过
+- 学过
+- 用过
+- 说过
+- 还没有
+speaker_values:
+- A
+- B
+audit_output:
+  include_summary_counts: true
+  include_failed_rows: true
+  include_warning_rows: true
+  include_recommendations: true

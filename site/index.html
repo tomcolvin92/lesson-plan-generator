@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mandarin Listening Player</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Mandarin controlled listening</p>
+        <h1 id="courseTitle">Lessons Player</h1>
+      </div>
+      <div class="player-status" id="playerStatus">Loading course...</div>
+    </header>
+
+    <main class="app-shell">
+      <nav class="lesson-tabs" id="lessonTabs" aria-label="Lessons"></nav>
+
+      <section class="lesson-summary" aria-live="polite">
+        <div>
+          <p class="eyebrow" id="lessonNumber">Lesson</p>
+          <h2 id="lessonTitle"></h2>
+        </div>
+        <p id="lessonGoal"></p>
+      </section>
+
+      <div class="section-tabs" id="sectionTabs" role="tablist" aria-label="Sections">
+        <button type="button" data-section="words">Words</button>
+        <button type="button" data-section="sentences">Sentences</button>
+        <button type="button" data-section="stories">Stories</button>
+        <button type="button" data-section="dialogues">Dialogues</button>
+        <button type="button" data-section="revision">Revision</button>
+        <button type="button" data-section="voiceLab">Voice Lab</button>
+      </div>
+
+      <section class="controls" aria-label="Playback controls">
+        <button type="button" id="playAllButton">Play All</button>
+        <label class="toggle">
+          <input type="checkbox" id="selectAllLines" checked>
+          <span>Select all</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="readingMode">
+          <span>Reading mode</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="randomOrder">
+          <span>Random order</span>
+        </label>
+        <button type="button" id="stopButton">Stop</button>
+        <label class="speed-control">
+          <span>Mandarin voice</span>
+          <select id="voiceSelect"></select>
+        </label>
+        <label class="speed-control">
+          <span>Mandarin repeats</span>
+          <select id="repeatSelect">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label class="speed-control">
+          <span>Wait</span>
+          <select id="waitSelect">
+            <option value="0">0s</option>
+            <option value="750">0.75s</option>
+            <option value="1250" selected>1.25s</option>
+            <option value="2000">2s</option>
+            <option value="3000">3s</option>
+          </select>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="englishAfter" checked>
+          <span>English after</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="loopCurrent">
+          <span>Loop current</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="loopSection">
+          <span>Loop section</span>
+        </label>
+        <label class="speed-control">
+          <span>Speed</span>
+          <select id="speedSelect">
+            <option value="0.75">0.75x</option>
+            <option value="0.85">0.85x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.1">1.1x</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="content-list" id="contentList" aria-live="polite"></section>
+    </main>
+
+    <audio id="audioPlayer" preload="none"></audio>
+    <script src="app.js?v=14"></script>
+  </body>
+</html>

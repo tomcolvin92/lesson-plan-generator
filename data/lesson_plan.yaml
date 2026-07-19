@@ -1,0 +1,552 @@
+course: Mandarin 1500 Controlled Listening and Speaking Pack
+version: '0.1'
+lesson_defaults:
+  new_items_per_lesson: 25
+  controlled_sentences: 60
+  story_lines_default: 20
+  dialogue_lines_default: 20
+  stories_start_lesson: 6
+  dialogues_start_lesson: 6
+  dialogue_lines_min: 10
+  dialogue_lines_max: 20
+lessons:
+- lesson: 1
+  title: Hello, me and you
+  communicative_goal: Introduce yourself, greet someone, ask a yes/no question
+  vocabulary_focus: pronouns, names, basic greetings
+  grammar_focus: 是, 吗, simple A是B
+  dialogue_focus: greeting Q&A
+  story_context: two people meet for the first time
+  pronunciation_focus: third tone basics
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 2
+  title: How are you?
+  communicative_goal: Ask how someone is and answer simply
+  vocabulary_focus: feelings, good/bad/okay, thanks
+  grammar_focus: 很, 不, 也
+  dialogue_focus: checking in
+  story_context: a simple check-in with a friend
+  pronunciation_focus: neutral tone in 吗/呢
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 3
+  title: I want this
+  communicative_goal: Say what you want and do not want
+  vocabulary_focus: want, like, this/that, simple objects
+  grammar_focus: 想, 喜欢, 这/那
+  dialogue_focus: preference Q&A
+  story_context: choosing a drink/snack
+  pronunciation_focus: x/zh/ch/sh sounds
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 4
+  title: Food and drink
+  communicative_goal: Order simple food and drink
+  vocabulary_focus: eat, drink, water, tea, coffee, rice
+  grammar_focus: 要, 一点, 个
+  dialogue_focus: ordering food
+  story_context: buying a drink and snack
+  pronunciation_focus: initials q/j/x
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 5
+  title: Places and going
+  communicative_goal: Say where you want to go
+  vocabulary_focus: go, come, home, school, company, shop
+  grammar_focus: 去/来, 在
+  dialogue_focus: making a simple plan
+  story_context: going to a nearby place
+  pronunciation_focus: u vs ü distinction
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 6
+  title: Time today
+  communicative_goal: Talk about today, tomorrow, now
+  vocabulary_focus: today, tomorrow, yesterday, morning, afternoon, now
+  grammar_focus: time word before verb
+  dialogue_focus: when to meet
+  story_context: planning later today
+  pronunciation_focus: tone pairs 2-3, 3-2
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 7
+  title: People and family
+  communicative_goal: Talk about friends and family
+  vocabulary_focus: friend, girlfriend, family, mother/father, older/younger sibling
+  grammar_focus: 我的, 你的, 他/她的
+  dialogue_focus: asking about people
+  story_context: meeting a friend’s family
+  pronunciation_focus: he/she same pronunciation tā
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 8
+  title: Can and may
+  communicative_goal: Ask permission and ability
+  vocabulary_focus: can, may, help, use, speak, listen
+  grammar_focus: 可以, 会, 能
+  dialogue_focus: asking for help
+  story_context: asking if something is okay
+  pronunciation_focus: light tone in 可以吗
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 9
+  title: Feelings and needs
+  communicative_goal: Express tiredness, hunger, thirst, happiness
+  vocabulary_focus: tired, hungry, thirsty, happy, sad, need
+  grammar_focus: 有点, 需要
+  dialogue_focus: checking emotional state
+  story_context: someone is tired after work
+  pronunciation_focus: tone change in 一/不
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 10
+  title: Simple date plan
+  communicative_goal: Make a simple social/date plan
+  vocabulary_focus: meet, restaurant, park, movie, together
+  grammar_focus: 我们一起..., 好吗
+  dialogue_focus: inviting and accepting
+  story_context: planning a simple date
+  pronunciation_focus: sentence-final 吧
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 11
+  title: Questions
+  communicative_goal: Ask who/what/where/when/how
+  vocabulary_focus: 谁, 什么, 哪里, 什么时候, 怎么
+  grammar_focus: question words in place
+  dialogue_focus: basic interview
+  story_context: asking about a plan
+  pronunciation_focus: question intonation
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 12
+  title: Daily routine
+  communicative_goal: Talk about daily actions
+  vocabulary_focus: wake, sleep, work, study, cook, walk
+  grammar_focus: 每天, 先...然后
+  dialogue_focus: routine exchange
+  story_context: a normal weekday
+  pronunciation_focus: r endings optional awareness
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 13
+  title: Transport
+  communicative_goal: Talk about transport and getting around
+  vocabulary_focus: subway, train, car, taxi, station, road
+  grammar_focus: 坐 + vehicle, 到
+  dialogue_focus: directions Q&A
+  story_context: going to a station
+  pronunciation_focus: aspirated vs unaspirated sounds
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 14
+  title: Money and buying
+  communicative_goal: Ask price and buy things
+  vocabulary_focus: money, expensive, cheap, buy, sell, price
+  grammar_focus: 多少钱, 太...了
+  dialogue_focus: shopping dialogue
+  story_context: buying something small
+  pronunciation_focus: numbers and measure words
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 15
+  title: Likes and opinions
+  communicative_goal: Say what you think and prefer
+  vocabulary_focus: think/feel, interesting, boring, beautiful, easy/hard
+  grammar_focus: 我觉得, 比较
+  dialogue_focus: opinion exchange
+  story_context: choosing an activity
+  pronunciation_focus: jue/de in 觉得
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 16
+  title: Because and so
+  communicative_goal: Give simple reasons
+  vocabulary_focus: because, so, busy, free, problem, reason
+  grammar_focus: 因为...所以...
+  dialogue_focus: explaining choices
+  story_context: changing a plan because busy
+  pronunciation_focus: chunk rhythm 因为所以
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 17
+  title: Past actions
+  communicative_goal: Talk about completed actions
+  vocabulary_focus: ate, drank, went, saw, bought
+  grammar_focus: 了 for completed action
+  dialogue_focus: what happened yesterday
+  story_context: yesterday’s simple story
+  pronunciation_focus: le as light syllable
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 18
+  title: Future plans
+  communicative_goal: Talk about later and future plans
+  vocabulary_focus: later, next week, plan, prepare, travel
+  grammar_focus: 要/会 for future
+  dialogue_focus: future plan dialogue
+  story_context: planning a weekend
+  pronunciation_focus: yao/you contrast
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 19
+  title: Experience
+  communicative_goal: Say you have done something before
+  vocabulary_focus: been to, seen, eaten, tried, before
+  grammar_focus: 过 experience marker
+  dialogue_focus: travel experience
+  story_context: remembering China/France
+  pronunciation_focus: guo light pronunciation
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 20
+  title: Review social scene
+  communicative_goal: Hold a basic social conversation
+  vocabulary_focus: review first 500-ish core social items
+  grammar_focus: mixed review
+  dialogue_focus: longer A/B scene
+  story_context: dinner with friends
+  pronunciation_focus: connected speech basics
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 21
+  title: Work and study
+  communicative_goal: Discuss work/study simply
+  vocabulary_focus: job, meeting, code, project, boss, colleague
+  grammar_focus: 在 + activity, 正在
+  dialogue_focus: workday dialogue
+  story_context: busy day at work
+  pronunciation_focus: retroflex sounds
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 22
+  title: Home and room
+  communicative_goal: Describe home and location
+  vocabulary_focus: room, bed, table, chair, inside/outside
+  grammar_focus: 在...里/上/下面
+  dialogue_focus: describing a room
+  story_context: looking for something at home
+  pronunciation_focus: shang/xia tones
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 23
+  title: Health and body
+  communicative_goal: Say something hurts or feels wrong
+  vocabulary_focus: head, hand, stomach, hurt, sick, medicine
+  grammar_focus: 哪里不舒服
+  dialogue_focus: health check
+  story_context: not feeling well
+  pronunciation_focus: nasal finals n/ng
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 24
+  title: Weather and clothes
+  communicative_goal: Talk about weather and what to wear
+  vocabulary_focus: hot, cold, rain, wind, clothes, shoes
+  grammar_focus: 会下雨, 太冷了
+  dialogue_focus: weather planning
+  story_context: going out in bad weather
+  pronunciation_focus: compound words
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 25
+  title: Comparison
+  communicative_goal: Compare options
+  vocabulary_focus: more, less, better, worse, faster, slower
+  grammar_focus: 比, 没有...那么
+  dialogue_focus: choosing between options
+  story_context: which restaurant is better
+  pronunciation_focus: bi comparison rhythm
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 26
+  title: Requests
+  communicative_goal: Ask politely for things
+  vocabulary_focus: please, give, take, bring, wait, help
+  grammar_focus: 请, 帮我, 给我
+  dialogue_focus: polite requests
+  story_context: asking for help in a shop
+  pronunciation_focus: qing/qing3
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 27
+  title: Clarification
+  communicative_goal: Repair misunderstanding
+  vocabulary_focus: understand, meaning, repeat, say again, slowly
+  grammar_focus: 你的意思是, 我不懂
+  dialogue_focus: clarifying dialogue
+  story_context: misunderstanding a sentence
+  pronunciation_focus: slow/clear speech request
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 28
+  title: Preferences and dislikes
+  communicative_goal: Say what you like less / prefer
+  vocabulary_focus: prefer, dislike, okay, acceptable, not bad
+  grammar_focus: 更喜欢, 不太喜欢
+  dialogue_focus: choosing a plan
+  story_context: negotiating food choices
+  pronunciation_focus: softening with 不太
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 29
+  title: Emotions and relationships
+  communicative_goal: Talk about affection and feeling safe
+  vocabulary_focus: love, miss, worry, safe, angry, heart
+  grammar_focus: 让我觉得, 对我来说
+  dialogue_focus: emotional check-in
+  story_context: couple talking gently
+  pronunciation_focus: tone in 让我
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 30
+  title: Review date/family scene
+  communicative_goal: Have a richer social/date conversation
+  vocabulary_focus: review lessons 1-30
+  grammar_focus: mixed connectors
+  dialogue_focus: longer relationship dialogue
+  story_context: meeting family for dinner
+  pronunciation_focus: natural pauses
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 31
+  title: Storytelling basics
+  communicative_goal: Tell a short memory
+  vocabulary_focus: once, then, suddenly, finally, remember
+  grammar_focus: 有一次, 后来, 最后
+  dialogue_focus: telling a simple story
+  story_context: a small travel memory
+  pronunciation_focus: narrative rhythm
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 32
+  title: Opinions with nuance
+  communicative_goal: Give softer opinions
+  vocabulary_focus: actually, maybe, probably, I think, not necessarily
+  grammar_focus: 其实, 可能, 应该, 不一定
+  dialogue_focus: soft opinion exchange
+  story_context: discussing a decision
+  pronunciation_focus: qing/ying finals
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 33
+  title: Problems and solutions
+  communicative_goal: Describe problems and solutions
+  vocabulary_focus: problem, solution, fix, change, try, decide
+  grammar_focus: 如果..., 就...
+  dialogue_focus: problem-solving dialogue
+  story_context: fixing a plan
+  pronunciation_focus: if-then rhythm
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 34
+  title: Travel in China
+  communicative_goal: Navigate travel situations
+  vocabulary_focus: hotel, passport, ticket, airport, luggage
+  grammar_focus: 从...到..., 离...远/近
+  dialogue_focus: travel dialogue
+  story_context: arriving in Shanghai
+  pronunciation_focus: place names pronunciation
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 35
+  title: Restaurant conversation
+  communicative_goal: Order and discuss food naturally
+  vocabulary_focus: menu, spicy, sweet, salty, dish, bill
+  grammar_focus: 来一份, 结账
+  dialogue_focus: restaurant dialogue
+  story_context: hotpot with friends
+  pronunciation_focus: erhua optional awareness
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 36
+  title: Work explanation
+  communicative_goal: Explain your work simply
+  vocabulary_focus: AI, data, system, user, model, result
+  grammar_focus: 用...来..., 为了
+  dialogue_focus: explaining work
+  story_context: telling someone about AI work
+  pronunciation_focus: loanword rhythm
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 37
+  title: Agreement and disagreement
+  communicative_goal: Agree, disagree, soften conflict
+  vocabulary_focus: agree, disagree, however, maybe, respect
+  grammar_focus: 我同意, 但是..., 我理解
+  dialogue_focus: soft disagreement
+  story_context: two people negotiate a plan
+  pronunciation_focus: stress/emphasis
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 38
+  title: Boundaries and rest
+  communicative_goal: Say you need rest or space
+  vocabulary_focus: rest, space, alone, continue, later
+  grammar_focus: 我需要..., 我们以后再说
+  dialogue_focus: boundary dialogue
+  story_context: ending a late conversation
+  pronunciation_focus: gentle falling tone
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 39
+  title: Making jokes
+  communicative_goal: Use simple humour and teasing
+  vocabulary_focus: joke, funny, silly, cute, serious
+  grammar_focus: 开玩笑, 别...了
+  dialogue_focus: light teasing dialogue
+  story_context: playful couple scene
+  pronunciation_focus: tone with emotion
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 40
+  title: Review conflict repair
+  communicative_goal: Repair a misunderstanding calmly
+  vocabulary_focus: review lessons 31-40
+  grammar_focus: repair phrases
+  dialogue_focus: misunderstanding and repair
+  story_context: a couple clears things up
+  pronunciation_focus: natural dialogue speed
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 41
+  title: Longer explanations
+  communicative_goal: Explain reasons in multiple clauses
+  vocabulary_focus: first, second, important, thing, situation
+  grammar_focus: 第一, 第二, 最重要的是
+  dialogue_focus: structured explanation
+  story_context: explaining why a plan matters
+  pronunciation_focus: phrase grouping
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 42
+  title: Past vs change of state
+  communicative_goal: Use 了 more naturally
+  vocabulary_focus: already, not yet, changed, finished, started
+  grammar_focus: 已经, 还没, ...了
+  dialogue_focus: status update dialogue
+  story_context: a plan has changed
+  pronunciation_focus: 了 variations
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 43
+  title: Habit and frequency
+  communicative_goal: Talk about habits and how often
+  vocabulary_focus: often, sometimes, rarely, always, usually
+  grammar_focus: 常常, 有时候, 很少
+  dialogue_focus: habit exchange
+  story_context: exercise/language routine
+  pronunciation_focus: frequency word placement
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 44
+  title: Giving advice
+  communicative_goal: Give and receive advice
+  vocabulary_focus: should, must, better, try, careful
+  grammar_focus: 最好, 应该, 试试看
+  dialogue_focus: advice dialogue
+  story_context: friend gives language advice
+  pronunciation_focus: soft advice tone
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 45
+  title: Uncertainty
+  communicative_goal: Express uncertainty and probability
+  vocabulary_focus: not sure, maybe, depends, possible, difficult
+  grammar_focus: 看情况, 不确定
+  dialogue_focus: uncertain plans
+  story_context: deciding what to do
+  pronunciation_focus: natural hesitation
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 46
+  title: Deeper feelings
+  communicative_goal: Talk about fear, pressure, hope
+  vocabulary_focus: pressure, fear, hope, important, trust
+  grammar_focus: 我怕..., 我希望...
+  dialogue_focus: emotional support
+  story_context: sharing vulnerability
+  pronunciation_focus: emotion intonation
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 47
+  title: Social events
+  communicative_goal: Talk about parties and friends
+  vocabulary_focus: party, birthday, gift, invite, arrive
+  grammar_focus: 被邀请, 给...礼物
+  dialogue_focus: event planning
+  story_context: going to a birthday party
+  pronunciation_focus: bei introduction light
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 48
+  title: Family dinner
+  communicative_goal: Navigate family/social politeness
+  vocabulary_focus: parents, polite, nervous, welcome, tea
+  grammar_focus: 请坐, 慢慢吃
+  dialogue_focus: family visit dialogue
+  story_context: meeting parents in China
+  pronunciation_focus: polite formula rhythm
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 49
+  title: Travel problems
+  communicative_goal: Handle delays and mistakes
+  vocabulary_focus: late, wrong, lost, delay, cancel
+  grammar_focus: 弄错了, 来不及
+  dialogue_focus: travel problem dialogue
+  story_context: missing a train
+  pronunciation_focus: stress on key info
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 50
+  title: Review real-life weekend
+  communicative_goal: Hold a multi-scene weekend conversation
+  vocabulary_focus: review lessons 41-50
+  grammar_focus: mixed natural conversation
+  dialogue_focus: weekend dialogue
+  story_context: weekend in Shanghai
+  pronunciation_focus: native-ish mode
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 51
+  title: Abstract conversation
+  communicative_goal: Talk about life, goals, future
+  vocabulary_focus: life, goal, future, choice, meaning
+  grammar_focus: 对...来说, 越来越
+  dialogue_focus: abstract chat
+  story_context: life direction conversation
+  pronunciation_focus: longer clauses
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 52
+  title: Learning Mandarin
+  communicative_goal: Discuss language learning itself
+  vocabulary_focus: language, pronunciation, tone, character, progress
+  grammar_focus: 越来越, 听得懂
+  dialogue_focus: learning dialogue
+  story_context: talking about Mandarin progress
+  pronunciation_focus: tone awareness
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 53
+  title: Culture and difference
+  communicative_goal: Talk about culture and differences
+  vocabulary_focus: culture, different, same, habit, normal
+  grammar_focus: 和...不一样
+  dialogue_focus: culture comparison
+  story_context: China vs UK habits
+  pronunciation_focus: contrastive stress
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 54
+  title: Memories
+  communicative_goal: Tell richer memories
+  vocabulary_focus: childhood, remember, forget, once, moment
+  grammar_focus: 我还记得, 那时候
+  dialogue_focus: memory story
+  story_context: remembering a trip
+  pronunciation_focus: narrative pace
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 55
+  title: Plans and commitment
+  communicative_goal: Discuss serious plans gently
+  vocabulary_focus: marriage, children, future, together, serious
+  grammar_focus: 打算, 认真
+  dialogue_focus: serious relationship dialogue
+  story_context: talking about the future
+  pronunciation_focus: gentle tone
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 56
+  title: Disagreement with care
+  communicative_goal: Disagree while preserving closeness
+  vocabulary_focus: boundary, respect, conflict, calm, listen
+  grammar_focus: 虽然...但是..., 不代表
+  dialogue_focus: careful disagreement
+  story_context: a calm disagreement
+  pronunciation_focus: intonation softening
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 57
+  title: Humour and warmth
+  communicative_goal: Use warmer social language
+  vocabulary_focus: sweet, proud, embarrassing, laugh, joke
+  grammar_focus: 有点儿, 笑死我了
+  dialogue_focus: playful dialogue
+  story_context: making someone laugh
+  pronunciation_focus: colloquial rhythm
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 58
+  title: Story fluency
+  communicative_goal: Tell a connected story with feelings
+  vocabulary_focus: scene, reason, result, feeling, change
+  grammar_focus: 先...再...然后...最后
+  dialogue_focus: long story
+  story_context: a day that changed plans
+  pronunciation_focus: chunked narration
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 59
+  title: Conversation repair advanced
+  communicative_goal: Repair confusion and clarify intention
+  vocabulary_focus: intention, explain, misunderstood, actually
+  grammar_focus: 我的意思是, 你误会了
+  dialogue_focus: advanced repair dialogue
+  story_context: clearing up a sensitive topic
+  pronunciation_focus: calm pacing
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.
+- lesson: 60
+  title: Final review conversation
+  communicative_goal: Sustain a broad everyday conversation
+  vocabulary_focus: review all 1,500 items/chunks
+  grammar_focus: mixed high review
+  dialogue_focus: long dialogue + story
+  story_context: a full day in China with partner/friends
+  pronunciation_focus: natural review speed
+  notes: Use only current and previous lesson vocabulary/chunks. Prefer natural spoken Mandarin over forced vocabulary coverage.

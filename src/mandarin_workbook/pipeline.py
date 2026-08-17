@@ -395,3 +395,555 @@ def build_lesson_nineteen_preview(*, approved: bool, export_workbook: bool = Fal
             check=True,
         )
     return audit
+
+
+def build_lesson_twenty_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        20,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_20_REVIEW")
+    _write_audit(audit, last_lesson=20)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 20 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_twenty_one_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        21,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_21_REVIEW")
+    _write_audit(audit, last_lesson=21)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 21 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_twenty_two_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        22,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        approved_for_twenty_two=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+        lesson_twenty_two_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_22_REVIEW")
+    _write_audit(audit, last_lesson=22)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 22 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_twenty_three_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        23,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        approved_for_twenty_two=approved,
+        approved_for_twenty_three=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+        lesson_twenty_two_preview=True,
+        lesson_twenty_three_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_23_REVIEW")
+    _write_audit(audit, last_lesson=23)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 23 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_twenty_four_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        24,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        approved_for_twenty_two=approved,
+        approved_for_twenty_three=approved,
+        approved_for_twenty_four=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+        lesson_twenty_two_preview=True,
+        lesson_twenty_three_preview=True,
+        lesson_twenty_four_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_24_REVIEW")
+    _write_audit(audit, last_lesson=24)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 24 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_twenty_five_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        25,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        approved_for_twenty_two=approved,
+        approved_for_twenty_three=approved,
+        approved_for_twenty_four=approved,
+        approved_for_twenty_five=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+        lesson_twenty_two_preview=True,
+        lesson_twenty_three_preview=True,
+        lesson_twenty_four_preview=True,
+        lesson_twenty_five_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_25_REVIEW")
+    _write_audit(audit, last_lesson=25)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 25 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_twenty_six_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        26,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        approved_for_twenty_two=approved,
+        approved_for_twenty_three=approved,
+        approved_for_twenty_four=approved,
+        approved_for_twenty_five=approved,
+        approved_for_twenty_six=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+        lesson_twenty_two_preview=True,
+        lesson_twenty_three_preview=True,
+        lesson_twenty_four_preview=True,
+        lesson_twenty_five_preview=True,
+        lesson_twenty_six_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_26_REVIEW")
+    _write_audit(audit, last_lesson=26)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 26 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_twenty_seven_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        27,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        approved_for_twenty_two=approved,
+        approved_for_twenty_three=approved,
+        approved_for_twenty_four=approved,
+        approved_for_twenty_five=approved,
+        approved_for_twenty_six=approved,
+        approved_for_twenty_seven=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+        lesson_twenty_two_preview=True,
+        lesson_twenty_three_preview=True,
+        lesson_twenty_four_preview=True,
+        lesson_twenty_five_preview=True,
+        lesson_twenty_six_preview=True,
+        lesson_twenty_seven_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_27_REVIEW")
+    _write_audit(audit, last_lesson=27)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 27 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_twenty_eight_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        28,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        approved_for_twenty_two=approved,
+        approved_for_twenty_three=approved,
+        approved_for_twenty_four=approved,
+        approved_for_twenty_five=approved,
+        approved_for_twenty_six=approved,
+        approved_for_twenty_seven=approved,
+        approved_for_twenty_eight=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+        lesson_twenty_two_preview=True,
+        lesson_twenty_three_preview=True,
+        lesson_twenty_four_preview=True,
+        lesson_twenty_five_preview=True,
+        lesson_twenty_six_preview=True,
+        lesson_twenty_seven_preview=True,
+        lesson_twenty_eight_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_28_REVIEW")
+    _write_audit(audit, last_lesson=28)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 28 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_twenty_nine_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        29,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        approved_for_twenty_two=approved,
+        approved_for_twenty_three=approved,
+        approved_for_twenty_four=approved,
+        approved_for_twenty_five=approved,
+        approved_for_twenty_six=approved,
+        approved_for_twenty_seven=approved,
+        approved_for_twenty_eight=approved,
+        approved_for_twenty_nine=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+        lesson_twenty_two_preview=True,
+        lesson_twenty_three_preview=True,
+        lesson_twenty_four_preview=True,
+        lesson_twenty_five_preview=True,
+        lesson_twenty_six_preview=True,
+        lesson_twenty_seven_preview=True,
+        lesson_twenty_eight_preview=True,
+        lesson_twenty_nine_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_29_REVIEW")
+    _write_audit(audit, last_lesson=29)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 29 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_thirty_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        30,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        approved_for_twenty_two=approved,
+        approved_for_twenty_three=approved,
+        approved_for_twenty_four=approved,
+        approved_for_twenty_five=approved,
+        approved_for_twenty_six=approved,
+        approved_for_twenty_seven=approved,
+        approved_for_twenty_eight=approved,
+        approved_for_twenty_nine=approved,
+        approved_for_thirty=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+        lesson_twenty_two_preview=True,
+        lesson_twenty_three_preview=True,
+        lesson_twenty_four_preview=True,
+        lesson_twenty_five_preview=True,
+        lesson_twenty_six_preview=True,
+        lesson_twenty_seven_preview=True,
+        lesson_twenty_eight_preview=True,
+        lesson_twenty_nine_preview=True,
+        lesson_thirty_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_30_REVIEW")
+    _write_audit(audit, last_lesson=30)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 30 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit
+
+
+def build_lesson_thirty_one_preview(*, approved: bool, export_workbook: bool = False) -> AuditResult:
+    lessons = generate_lessons(
+        31,
+        approved_for_ten=approved,
+        approved_for_eleven=approved,
+        approved_for_twelve=approved,
+        approved_for_thirteen=approved,
+        approved_for_fourteen=approved,
+        approved_for_fifteen=approved,
+        approved_for_sixteen=approved,
+        approved_for_seventeen=approved,
+        approved_for_eighteen=approved,
+        approved_for_nineteen=approved,
+        approved_for_twenty=approved,
+        approved_for_twenty_one=approved,
+        approved_for_twenty_two=approved,
+        approved_for_twenty_three=approved,
+        approved_for_twenty_four=approved,
+        approved_for_twenty_five=approved,
+        approved_for_twenty_six=approved,
+        approved_for_twenty_seven=approved,
+        approved_for_twenty_eight=approved,
+        approved_for_twenty_nine=approved,
+        approved_for_thirty=approved,
+        approved_for_thirty_one=approved,
+        lesson_sixteen_preview=True,
+        lesson_seventeen_preview=True,
+        lesson_eighteen_preview=True,
+        lesson_nineteen_preview=True,
+        lesson_twenty_preview=True,
+        lesson_twenty_one_preview=True,
+        lesson_twenty_two_preview=True,
+        lesson_twenty_three_preview=True,
+        lesson_twenty_four_preview=True,
+        lesson_twenty_five_preview=True,
+        lesson_twenty_six_preview=True,
+        lesson_twenty_seven_preview=True,
+        lesson_twenty_eight_preview=True,
+        lesson_twenty_nine_preview=True,
+        lesson_thirty_preview=True,
+        lesson_thirty_one_preview=True,
+    )
+    audit = validate_lessons(lessons)
+    _write_json(lessons, audit, review_gate="STOP_AFTER_LESSON_31_REVIEW")
+    _write_audit(audit, last_lesson=31)
+    if not audit.passed:
+        raise RuntimeError(f"Lesson 31 preview failed validation with {len(audit.issues)} issue(s).")
+    if export_workbook:
+        node = "/Users/tomcolvin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        subprocess.run(
+            [node, str(ROOT / "scripts" / "build_preview_workbook.mjs")],
+            cwd=ROOT,
+            check=True,
+        )
+    return audit

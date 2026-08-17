@@ -421,12 +421,43 @@ const errors = await workbook.inspect({
 });
 console.log(errors.ndjson);
 
-for (const sheetName of [
-  "Overview", "Lessons", "Vocabulary", "Sentences", "Stories", "Dialogues",
-  "Grammar Notes", "TTS Prompts", "Validation Audit", "Control Notes", "Pronunciation Notes"
-]) {
-  const preview = await workbook.render({ sheetName, autoCrop: "all", scale: 1, format: "png" });
-  const safeName = sheetName.toLowerCase().replaceAll(" ", "_");
+const renderSpecs = [
+  { sheetName: "Overview", range: `A1:F${checkpointEnd}`, outputName: "overview" },
+  { sheetName: "Lessons", range: `A1:K${Math.min(lessonsLastRow, 30)}`, outputName: "lessons" },
+  { sheetName: "Vocabulary", range: "A1:J30", outputName: "vocabulary" },
+  { sheetName: "Sentences", range: "A1:L30", outputName: "sentences" },
+  { sheetName: "Stories", range: "A1:K30", outputName: "stories" },
+  { sheetName: "Dialogues", range: "A1:M30", outputName: "dialogues" },
+  { sheetName: "Grammar Notes", range: `A1:F${grammarLastRow}`, outputName: "grammar_notes" },
+  { sheetName: "TTS Prompts", range: `A1:C${3 + ttsRows.length}`, outputName: "tts_prompts" },
+  { sheetName: "Validation Audit", range: "A1:D19", outputName: "validation_audit" },
+  { sheetName: "Control Notes", range: "A1:C9", outputName: "control_notes" },
+  { sheetName: "Pronunciation Notes", range: `A1:D${pronunciationLastRow}`, outputName: "pronunciation_notes" },
+  {
+    sheetName: "Vocabulary",
+    range: `A${vocabularyLastRow - 24}:J${vocabularyLastRow}`,
+    outputName: `vocabulary_lesson_${lastLesson}`,
+  },
+  {
+    sheetName: "Sentences",
+    range: `A${sentenceLastRow - 59}:L${sentenceLastRow}`,
+    outputName: `sentences_lesson_${lastLesson}`,
+  },
+  {
+    sheetName: "Stories",
+    range: `A${3 + storyRows.length - 19}:K${3 + storyRows.length}`,
+    outputName: `stories_lesson_${lastLesson}`,
+  },
+  {
+    sheetName: "Dialogues",
+    range: `A${3 + dialogueRows.length - 19}:M${3 + dialogueRows.length}`,
+    outputName: `dialogues_lesson_${lastLesson}`,
+  },
+];
+
+for (const { sheetName, range, outputName } of renderSpecs) {
+  const preview = await workbook.render({ sheetName, range, scale: 1, format: "png" });
+  const safeName = outputName.toLowerCase().replaceAll(" ", "_");
   await fs.writeFile(`${outputDir}/${safeName}.png`, new Uint8Array(await preview.arrayBuffer()));
 }
 

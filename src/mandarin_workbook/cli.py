@@ -15,6 +15,18 @@ from .pipeline import (
     build_lesson_nineteen_preview,
     build_lesson_seventeen_preview,
     build_lesson_sixteen_preview,
+    build_lesson_twenty_one_preview,
+    build_lesson_twenty_four_preview,
+    build_lesson_twenty_five_preview,
+    build_lesson_twenty_eight_preview,
+    build_lesson_twenty_nine_preview,
+    build_lesson_thirty_preview,
+    build_lesson_thirty_one_preview,
+    build_lesson_twenty_seven_preview,
+    build_lesson_twenty_six_preview,
+    build_lesson_twenty_three_preview,
+    build_lesson_twenty_two_preview,
+    build_lesson_twenty_preview,
     build_preview,
 )
 
@@ -122,6 +134,114 @@ def main() -> None:
         action="store_true",
         help="Confirm that the Lesson 18 checkpoint received manual approval.",
     )
+    twenty_preview = subparsers.add_parser(
+        "lesson-20-preview",
+        help="Generate Lesson 20 review content after explicit manual approval",
+    )
+    twenty_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 19 checkpoint received manual approval.",
+    )
+    twenty_one_preview = subparsers.add_parser(
+        "lesson-21-preview",
+        help="Generate Lesson 21 review content after explicit manual approval",
+    )
+    twenty_one_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 20 checkpoint received manual approval.",
+    )
+    twenty_two_preview = subparsers.add_parser(
+        "lesson-22-preview",
+        help="Generate Lesson 22 review content after explicit manual approval",
+    )
+    twenty_two_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 21 checkpoint received manual approval.",
+    )
+    twenty_three_preview = subparsers.add_parser(
+        "lesson-23-preview",
+        help="Generate Lesson 23 review content after explicit manual approval",
+    )
+    twenty_three_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 22 checkpoint received manual approval.",
+    )
+    twenty_four_preview = subparsers.add_parser(
+        "lesson-24-preview",
+        help="Generate Lesson 24 review content after explicit manual approval",
+    )
+    twenty_four_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 23 checkpoint received manual approval.",
+    )
+    twenty_five_preview = subparsers.add_parser(
+        "lesson-25-preview",
+        help="Generate Lesson 25 review content after explicit manual approval",
+    )
+    twenty_five_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 24 checkpoint received manual approval.",
+    )
+    twenty_six_preview = subparsers.add_parser(
+        "lesson-26-preview",
+        help="Generate Lesson 26 review content after explicit manual approval",
+    )
+    twenty_six_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 25 checkpoint received manual approval.",
+    )
+    twenty_seven_preview = subparsers.add_parser(
+        "lesson-27-preview",
+        help="Generate Lesson 27 review content after explicit manual approval",
+    )
+    twenty_seven_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 26 checkpoint received manual approval.",
+    )
+    twenty_eight_preview = subparsers.add_parser(
+        "lesson-28-preview",
+        help="Generate Lesson 28 review content after explicit manual approval",
+    )
+    twenty_eight_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 27 checkpoint received manual approval.",
+    )
+    twenty_nine_preview = subparsers.add_parser(
+        "lesson-29-preview",
+        help="Generate Lesson 29 review content after explicit manual approval",
+    )
+    twenty_nine_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 28 checkpoint received manual approval.",
+    )
+    thirty_preview = subparsers.add_parser(
+        "lesson-30-preview",
+        help="Generate Lesson 30 review content after explicit manual approval",
+    )
+    thirty_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 29 checkpoint received manual approval.",
+    )
+    thirty_one_preview = subparsers.add_parser(
+        "lesson-31-preview",
+        help="Generate Lesson 31 review content after explicit manual approval",
+    )
+    thirty_one_preview.add_argument(
+        "--approved",
+        action="store_true",
+        help="Confirm that the Lesson 30 checkpoint received manual approval.",
+    )
     add_audio_subcommands(subparsers)
     args = parser.parse_args()
 
@@ -159,6 +279,30 @@ def main() -> None:
         build_lesson_eighteen_preview(approved=args.approved, export_workbook=False)
     elif args.command == "lesson-19-preview":
         build_lesson_nineteen_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-20-preview":
+        build_lesson_twenty_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-21-preview":
+        build_lesson_twenty_one_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-22-preview":
+        build_lesson_twenty_two_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-23-preview":
+        build_lesson_twenty_three_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-24-preview":
+        build_lesson_twenty_four_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-25-preview":
+        build_lesson_twenty_five_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-26-preview":
+        build_lesson_twenty_six_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-27-preview":
+        build_lesson_twenty_seven_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-28-preview":
+        build_lesson_twenty_eight_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-29-preview":
+        build_lesson_twenty_nine_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-30-preview":
+        build_lesson_thirty_preview(approved=args.approved, export_workbook=False)
+    elif args.command == "lesson-31-preview":
+        build_lesson_thirty_one_preview(approved=args.approved, export_workbook=False)
 
 
 if __name__ == "__main__":

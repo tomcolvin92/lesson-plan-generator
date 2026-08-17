@@ -8,6 +8,7 @@ const sections = [
 ];
 
 const REVISION_SENTENCE_COUNT = 60;
+const DEFAULT_MANDARIN_VOICE = "cedar";
 
 const state = {
   course: null,
@@ -375,7 +376,9 @@ function renderSectionTabs() {
 
 function renderVoiceOptions() {
   const voices = state.course.metadata?.production_voices || ["marin"];
-  const previous = els.voice.value || voices[0];
+  const previous =
+    els.voice.value ||
+    (voices.includes(DEFAULT_MANDARIN_VOICE) ? DEFAULT_MANDARIN_VOICE : voices[0]);
   els.voice.innerHTML = "";
   const randomOption = document.createElement("option");
   randomOption.value = "random";
@@ -405,6 +408,34 @@ function lineDetails(item) {
     parts.push(item.grammarNote);
   }
   return parts.join(" · ");
+}
+
+function renderBreakdown(item) {
+  if (!Array.isArray(item.breakdown) || !item.breakdown.length) {
+    return null;
+  }
+  const breakdown = document.createElement("div");
+  breakdown.className = "breakdown";
+  item.breakdown.forEach((part) => {
+    const row = document.createElement("div");
+    row.className = "breakdown-row";
+
+    const chinese = document.createElement("span");
+    chinese.className = "breakdown-chinese";
+    chinese.textContent = part.chinese;
+
+    const equals = document.createElement("span");
+    equals.className = "breakdown-equals";
+    equals.textContent = "=";
+
+    const english = document.createElement("span");
+    english.className = "breakdown-english";
+    english.textContent = part.english;
+
+    row.append(chinese, equals, english);
+    breakdown.append(row);
+  });
+  return breakdown;
 }
 
 function renderItems() {
@@ -450,12 +481,20 @@ function renderItems() {
     const readingDetails = document.createElement("div");
     readingDetails.className = "reading-details";
     readingDetails.append(pinyin, english);
-    text.append(chinese, readingDetails);
     if (detailsText) {
       const details = document.createElement("p");
       details.className = "details";
       details.textContent = detailsText;
       readingDetails.append(details);
+    }
+    text.append(chinese, readingDetails);
+    const breakdown = renderBreakdown(item);
+    let breakdownPanel = null;
+    if (breakdown) {
+      row.classList.add("has-breakdown");
+      breakdownPanel = document.createElement("div");
+      breakdownPanel.className = "breakdown-panel";
+      breakdownPanel.append(breakdown);
     }
 
     const play = document.createElement("button");
@@ -516,7 +555,11 @@ function renderItems() {
     row.tabIndex = 0;
     row.setAttribute("aria-expanded", readingActive ? String(revealed) : "true");
     row.setAttribute("aria-selected", String(isItemSelected(item)));
-    row.append(index, text, play);
+    if (breakdownPanel) {
+      row.append(index, text, breakdownPanel, play);
+    } else {
+      row.append(index, text, play);
+    }
     els.contentList.append(row);
   });
   updateSelectAllState();

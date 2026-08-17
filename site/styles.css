@@ -187,6 +187,11 @@ select {
   padding: 14px;
 }
 
+.line-item.has-breakdown {
+  align-items: start;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(260px, 0.8fr) auto;
+}
+
 .line-item.active-row,
 .voice-lab-row.active-row {
   border-color: var(--accent);
@@ -216,6 +221,10 @@ select {
 
 .reading-row.reading-revealed .reading-details {
   display: block;
+}
+
+.reading-row:not(.reading-revealed) .breakdown-panel {
+  display: none;
 }
 
 .reading-row .chinese {
@@ -301,6 +310,39 @@ select {
   margin-top: 6px;
 }
 
+.breakdown-panel {
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+
+.breakdown {
+  display: grid;
+  gap: 7px;
+}
+
+.breakdown-row {
+  align-items: baseline;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(56px, max-content) auto minmax(0, 1fr);
+}
+
+.breakdown-chinese {
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.breakdown-equals,
+.breakdown-english {
+  color: var(--muted);
+}
+
+.breakdown-english {
+  line-height: 1.35;
+}
+
 .empty-state {
   background: var(--warm-soft);
   border: 1px solid var(--warm);
@@ -331,8 +373,20 @@ select {
     grid-template-columns: 44px minmax(0, 1fr);
   }
 
+  .line-item.has-breakdown {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
   .line-text {
     grid-column: 1 / -1;
+  }
+
+  .breakdown-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    grid-column: 1 / -1;
+    padding-left: 0;
+    padding-top: 12px;
   }
 
   .play-button {
@@ -342,5 +396,29 @@ select {
 
   .voice-lab-row {
     grid-template-columns: 1fr;
+  }
+
+}
+
+@media (min-width: 640px) {
+  .line-item.has-breakdown {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(220px, 0.8fr) auto;
+  }
+
+  .line-item.has-breakdown .line-text,
+  .line-item.has-breakdown .breakdown-panel,
+  .line-item.has-breakdown .play-button {
+    grid-column: auto;
+  }
+
+  .line-item.has-breakdown .breakdown-panel {
+    border-left: 1px solid var(--line);
+    border-top: 0;
+    padding-left: 18px;
+    padding-top: 0;
+  }
+
+  .line-item.has-breakdown .play-button {
+    justify-self: auto;
   }
 }

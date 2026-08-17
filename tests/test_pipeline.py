@@ -5,6 +5,7 @@ from collections import Counter
 from dataclasses import replace
 
 from mandarin_workbook.catalog import ASSUMED_VOCABULARY, VOCABULARY
+from mandarin_workbook.audio import _vocabulary_breakdown
 from mandarin_workbook.generator import generate_lessons, generate_preview_lessons
 from mandarin_workbook.models import Lesson, Line, Story
 from mandarin_workbook.pipeline import _read_preview_objectives
@@ -572,6 +573,761 @@ class PreviewPipelineTests(unittest.TestCase):
         sentence_text = "".join(chinese_lines)
         missing_items = [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text]
         self.assertEqual(missing_items, [])
+
+    def test_lesson_twenty_preview_includes_story_and_dialogue(self) -> None:
+        with self.assertRaises(PermissionError):
+            generate_lessons(
+                20,
+                approved_for_ten=True,
+                approved_for_eleven=True,
+                approved_for_twelve=True,
+                approved_for_thirteen=True,
+                approved_for_fourteen=True,
+                approved_for_fifteen=True,
+                approved_for_sixteen=True,
+                approved_for_seventeen=True,
+                approved_for_eighteen=True,
+                approved_for_nineteen=True,
+                approved_for_twenty=True,
+                lesson_sixteen_preview=True,
+                lesson_seventeen_preview=True,
+                lesson_eighteen_preview=True,
+                lesson_nineteen_preview=True,
+            )
+        lessons = generate_lessons(
+            20,
+            approved_for_ten=True,
+            approved_for_eleven=True,
+            approved_for_twelve=True,
+            approved_for_thirteen=True,
+            approved_for_fourteen=True,
+            approved_for_fifteen=True,
+            approved_for_sixteen=True,
+            approved_for_seventeen=True,
+            approved_for_eighteen=True,
+            approved_for_nineteen=True,
+            approved_for_twenty=True,
+            lesson_sixteen_preview=True,
+            lesson_seventeen_preview=True,
+            lesson_eighteen_preview=True,
+            lesson_nineteen_preview=True,
+            lesson_twenty_preview=True,
+        )
+        self.assertEqual([lesson.number for lesson in lessons], list(range(1, 21)))
+        self.assertEqual(len(lessons[-1].vocabulary), 25)
+        self.assertEqual(len(lessons[-1].sentences), 60)
+        self.assertEqual(len(lessons[-1].dialogue), 20)
+        self.assertIsNotNone(lessons[-1].story)
+        self.assertEqual(len(lessons[-1].story.lines), 20)
+        self.assertTrue(validate_lessons(lessons).passed)
+
+    def test_lesson_twenty_sentences_are_novel_and_cover_new_items(self) -> None:
+        lesson = generate_lessons(
+            20,
+            approved_for_ten=True,
+            approved_for_eleven=True,
+            approved_for_twelve=True,
+            approved_for_thirteen=True,
+            approved_for_fourteen=True,
+            approved_for_fifteen=True,
+            approved_for_sixteen=True,
+            approved_for_seventeen=True,
+            approved_for_eighteen=True,
+            approved_for_nineteen=True,
+            approved_for_twenty=True,
+            lesson_sixteen_preview=True,
+            lesson_seventeen_preview=True,
+            lesson_eighteen_preview=True,
+            lesson_nineteen_preview=True,
+            lesson_twenty_preview=True,
+        )[-1]
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertTrue(any("好久不见" in line for line in chinese_lines))
+        self.assertTrue(any("我请客" in line for line in chinese_lines))
+        self.assertTrue(any("回头见" in line for line in chinese_lines))
+
+        starts = Counter(line[:2] for line in chinese_lines)
+        self.assertGreaterEqual(len(starts), 25)
+        self.assertLessEqual(max(starts.values()), 5)
+
+        sentence_text = "".join(chinese_lines)
+        missing_items = [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text]
+        self.assertEqual(missing_items, [])
+
+    def test_lesson_twenty_one_preview_includes_story_and_dialogue(self) -> None:
+        with self.assertRaises(PermissionError):
+            generate_lessons(
+                21,
+                approved_for_ten=True,
+                approved_for_eleven=True,
+                approved_for_twelve=True,
+                approved_for_thirteen=True,
+                approved_for_fourteen=True,
+                approved_for_fifteen=True,
+                approved_for_sixteen=True,
+                approved_for_seventeen=True,
+                approved_for_eighteen=True,
+                approved_for_nineteen=True,
+                approved_for_twenty=True,
+                approved_for_twenty_one=True,
+                lesson_sixteen_preview=True,
+                lesson_seventeen_preview=True,
+                lesson_eighteen_preview=True,
+                lesson_nineteen_preview=True,
+                lesson_twenty_preview=True,
+            )
+        lessons = generate_lessons(
+            21,
+            approved_for_ten=True,
+            approved_for_eleven=True,
+            approved_for_twelve=True,
+            approved_for_thirteen=True,
+            approved_for_fourteen=True,
+            approved_for_fifteen=True,
+            approved_for_sixteen=True,
+            approved_for_seventeen=True,
+            approved_for_eighteen=True,
+            approved_for_nineteen=True,
+            approved_for_twenty=True,
+            approved_for_twenty_one=True,
+            lesson_sixteen_preview=True,
+            lesson_seventeen_preview=True,
+            lesson_eighteen_preview=True,
+            lesson_nineteen_preview=True,
+            lesson_twenty_preview=True,
+            lesson_twenty_one_preview=True,
+        )
+        self.assertEqual([lesson.number for lesson in lessons], list(range(1, 22)))
+        self.assertEqual(len(lessons[-1].vocabulary), 25)
+        self.assertEqual(len(lessons[-1].sentences), 60)
+        self.assertEqual(len(lessons[-1].dialogue), 20)
+        self.assertIsNotNone(lessons[-1].story)
+        self.assertEqual(len(lessons[-1].story.lines), 20)
+        self.assertTrue(validate_lessons(lessons).passed)
+
+    def test_lesson_twenty_one_sentences_are_novel_and_cover_new_items(self) -> None:
+        lesson = generate_lessons(
+            21,
+            approved_for_ten=True,
+            approved_for_eleven=True,
+            approved_for_twelve=True,
+            approved_for_thirteen=True,
+            approved_for_fourteen=True,
+            approved_for_fifteen=True,
+            approved_for_sixteen=True,
+            approved_for_seventeen=True,
+            approved_for_eighteen=True,
+            approved_for_nineteen=True,
+            approved_for_twenty=True,
+            approved_for_twenty_one=True,
+            lesson_sixteen_preview=True,
+            lesson_seventeen_preview=True,
+            lesson_eighteen_preview=True,
+            lesson_nineteen_preview=True,
+            lesson_twenty_preview=True,
+            lesson_twenty_one_preview=True,
+        )[-1]
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertTrue(any("正在" in line for line in chinese_lines))
+        self.assertTrue(any("项目" in line for line in chinese_lines))
+        self.assertTrue(any("邮件" in line for line in chinese_lines))
+
+        starts = Counter(line[:2] for line in chinese_lines)
+        self.assertGreaterEqual(len(starts), 25)
+        self.assertLessEqual(max(starts.values()), 5)
+
+        sentence_text = "".join(chinese_lines)
+        missing_items = [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text]
+        self.assertEqual(missing_items, [])
+
+    def test_lesson_twenty_two_preview_and_content_quality(self) -> None:
+        approvals = {
+            "approved_for_ten": True,
+            "approved_for_eleven": True,
+            "approved_for_twelve": True,
+            "approved_for_thirteen": True,
+            "approved_for_fourteen": True,
+            "approved_for_fifteen": True,
+            "approved_for_sixteen": True,
+            "approved_for_seventeen": True,
+            "approved_for_eighteen": True,
+            "approved_for_nineteen": True,
+            "approved_for_twenty": True,
+            "approved_for_twenty_one": True,
+            "approved_for_twenty_two": True,
+            "lesson_sixteen_preview": True,
+            "lesson_seventeen_preview": True,
+            "lesson_eighteen_preview": True,
+            "lesson_nineteen_preview": True,
+            "lesson_twenty_preview": True,
+            "lesson_twenty_one_preview": True,
+        }
+        with self.assertRaises(PermissionError):
+            generate_lessons(22, **approvals)
+
+        lesson = generate_lessons(22, lesson_twenty_two_preview=True, **approvals)[-1]
+        self.assertEqual(len(lesson.vocabulary), 25)
+        self.assertEqual(len(lesson.sentences), 60)
+        self.assertEqual(len(lesson.dialogue), 20)
+        self.assertIsNotNone(lesson.story)
+        self.assertEqual(len(lesson.story.lines), 20)
+        self.assertTrue(validate_lessons(generate_lessons(22, lesson_twenty_two_preview=True, **approvals)).passed)
+
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertGreaterEqual(len(Counter(line[:2] for line in chinese_lines)), 25)
+        sentence_text = "".join(chinese_lines)
+        self.assertEqual(
+            [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text],
+            [],
+        )
+
+    def test_vocabulary_breakdowns_are_permanent_with_curated_overrides(self) -> None:
+        curated = _vocabulary_breakdown(22, "书架", "book rack", "bookshelf")
+        self.assertEqual(curated[0], {"chinese": "书", "english": "book"})
+        self.assertEqual(curated[-1], {"chinese": "书架", "english": "bookshelf"})
+
+        future_fallback = _vocabulary_breakdown(23, "测试词", "test word", "test term")
+        self.assertEqual(
+            future_fallback,
+            [
+                {"chinese": "测试词", "english": "test word"},
+                {"chinese": "测试词", "english": "test term"},
+            ],
+        )
+
+    def test_lesson_twenty_three_preview_and_content_quality(self) -> None:
+        approvals = {
+            "approved_for_ten": True,
+            "approved_for_eleven": True,
+            "approved_for_twelve": True,
+            "approved_for_thirteen": True,
+            "approved_for_fourteen": True,
+            "approved_for_fifteen": True,
+            "approved_for_sixteen": True,
+            "approved_for_seventeen": True,
+            "approved_for_eighteen": True,
+            "approved_for_nineteen": True,
+            "approved_for_twenty": True,
+            "approved_for_twenty_one": True,
+            "approved_for_twenty_two": True,
+            "approved_for_twenty_three": True,
+            "lesson_sixteen_preview": True,
+            "lesson_seventeen_preview": True,
+            "lesson_eighteen_preview": True,
+            "lesson_nineteen_preview": True,
+            "lesson_twenty_preview": True,
+            "lesson_twenty_one_preview": True,
+            "lesson_twenty_two_preview": True,
+        }
+        with self.assertRaises(PermissionError):
+            generate_lessons(23, **approvals)
+
+        lesson = generate_lessons(23, lesson_twenty_three_preview=True, **approvals)[-1]
+        self.assertEqual(len(lesson.vocabulary), 25)
+        self.assertEqual(len(lesson.sentences), 60)
+        self.assertEqual(len(lesson.dialogue), 20)
+        self.assertIsNotNone(lesson.story)
+        self.assertEqual(len(lesson.story.lines), 20)
+        self.assertTrue(
+            validate_lessons(
+                generate_lessons(23, lesson_twenty_three_preview=True, **approvals)
+            ).passed
+        )
+
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertGreaterEqual(len(Counter(line[:2] for line in chinese_lines)), 25)
+        sentence_text = "".join(chinese_lines)
+        self.assertEqual(
+            [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text],
+            [],
+        )
+
+        curated = _vocabulary_breakdown(23, "哪里不舒服", "where not comfortable", "where does it feel uncomfortable?")
+        self.assertEqual(curated[-1], {"chinese": "哪里不舒服", "english": "where do you feel unwell?"})
+
+    def test_lesson_twenty_four_preview_and_content_quality(self) -> None:
+        approvals = {
+            "approved_for_ten": True,
+            "approved_for_eleven": True,
+            "approved_for_twelve": True,
+            "approved_for_thirteen": True,
+            "approved_for_fourteen": True,
+            "approved_for_fifteen": True,
+            "approved_for_sixteen": True,
+            "approved_for_seventeen": True,
+            "approved_for_eighteen": True,
+            "approved_for_nineteen": True,
+            "approved_for_twenty": True,
+            "approved_for_twenty_one": True,
+            "approved_for_twenty_two": True,
+            "approved_for_twenty_three": True,
+            "approved_for_twenty_four": True,
+            "lesson_sixteen_preview": True,
+            "lesson_seventeen_preview": True,
+            "lesson_eighteen_preview": True,
+            "lesson_nineteen_preview": True,
+            "lesson_twenty_preview": True,
+            "lesson_twenty_one_preview": True,
+            "lesson_twenty_two_preview": True,
+            "lesson_twenty_three_preview": True,
+        }
+        with self.assertRaises(PermissionError):
+            generate_lessons(24, **approvals)
+
+        lesson = generate_lessons(24, lesson_twenty_four_preview=True, **approvals)[-1]
+        self.assertEqual(len(lesson.vocabulary), 25)
+        self.assertEqual(len(lesson.sentences), 60)
+        self.assertEqual(len(lesson.dialogue), 20)
+        self.assertIsNotNone(lesson.story)
+        self.assertEqual(len(lesson.story.lines), 20)
+        self.assertTrue(
+            validate_lessons(
+                generate_lessons(24, lesson_twenty_four_preview=True, **approvals)
+            ).passed
+        )
+
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertGreaterEqual(len(Counter(line[:2] for line in chinese_lines)), 25)
+        sentence_text = "".join(chinese_lines)
+        self.assertEqual(
+            [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text],
+            [],
+        )
+
+        curated = _vocabulary_breakdown(24, "天气预报", "weather forecast report", "weather forecast")
+        self.assertEqual(curated[-1], {"chinese": "天气预报", "english": "weather forecast"})
+
+    def test_lesson_twenty_five_preview_and_content_quality(self) -> None:
+        approvals = {
+            "approved_for_ten": True,
+            "approved_for_eleven": True,
+            "approved_for_twelve": True,
+            "approved_for_thirteen": True,
+            "approved_for_fourteen": True,
+            "approved_for_fifteen": True,
+            "approved_for_sixteen": True,
+            "approved_for_seventeen": True,
+            "approved_for_eighteen": True,
+            "approved_for_nineteen": True,
+            "approved_for_twenty": True,
+            "approved_for_twenty_one": True,
+            "approved_for_twenty_two": True,
+            "approved_for_twenty_three": True,
+            "approved_for_twenty_four": True,
+            "approved_for_twenty_five": True,
+            "lesson_sixteen_preview": True,
+            "lesson_seventeen_preview": True,
+            "lesson_eighteen_preview": True,
+            "lesson_nineteen_preview": True,
+            "lesson_twenty_preview": True,
+            "lesson_twenty_one_preview": True,
+            "lesson_twenty_two_preview": True,
+            "lesson_twenty_three_preview": True,
+            "lesson_twenty_four_preview": True,
+        }
+        with self.assertRaises(PermissionError):
+            generate_lessons(25, **approvals)
+
+        lesson = generate_lessons(25, lesson_twenty_five_preview=True, **approvals)[-1]
+        self.assertEqual(len(lesson.vocabulary), 25)
+        self.assertEqual(len(lesson.sentences), 60)
+        self.assertEqual(len(lesson.dialogue), 20)
+        self.assertIsNotNone(lesson.story)
+        self.assertEqual(len(lesson.story.lines), 20)
+        self.assertTrue(
+            validate_lessons(
+                generate_lessons(25, lesson_twenty_five_preview=True, **approvals)
+            ).passed
+        )
+
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertGreaterEqual(len(Counter(line[:2] for line in chinese_lines)), 25)
+        sentence_text = "".join(chinese_lines)
+        self.assertEqual(
+            [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text],
+            [],
+        )
+
+        curated = _vocabulary_breakdown(25, "优点", "good point", "advantage")
+        self.assertEqual(curated[-1], {"chinese": "优点", "english": "advantage / strong point"})
+
+    def test_lesson_twenty_six_preview_and_content_quality(self) -> None:
+        approvals = {
+            "approved_for_ten": True,
+            "approved_for_eleven": True,
+            "approved_for_twelve": True,
+            "approved_for_thirteen": True,
+            "approved_for_fourteen": True,
+            "approved_for_fifteen": True,
+            "approved_for_sixteen": True,
+            "approved_for_seventeen": True,
+            "approved_for_eighteen": True,
+            "approved_for_nineteen": True,
+            "approved_for_twenty": True,
+            "approved_for_twenty_one": True,
+            "approved_for_twenty_two": True,
+            "approved_for_twenty_three": True,
+            "approved_for_twenty_four": True,
+            "approved_for_twenty_five": True,
+            "approved_for_twenty_six": True,
+            "lesson_sixteen_preview": True,
+            "lesson_seventeen_preview": True,
+            "lesson_eighteen_preview": True,
+            "lesson_nineteen_preview": True,
+            "lesson_twenty_preview": True,
+            "lesson_twenty_one_preview": True,
+            "lesson_twenty_two_preview": True,
+            "lesson_twenty_three_preview": True,
+            "lesson_twenty_four_preview": True,
+            "lesson_twenty_five_preview": True,
+        }
+        with self.assertRaises(PermissionError):
+            generate_lessons(26, **approvals)
+
+        lesson = generate_lessons(26, lesson_twenty_six_preview=True, **approvals)[-1]
+        self.assertEqual(len(lesson.vocabulary), 25)
+        self.assertEqual(len(lesson.sentences), 60)
+        self.assertEqual(len(lesson.dialogue), 20)
+        self.assertIsNotNone(lesson.story)
+        self.assertEqual(len(lesson.story.lines), 20)
+        self.assertTrue(
+            validate_lessons(
+                generate_lessons(26, lesson_twenty_six_preview=True, **approvals)
+            ).passed
+        )
+
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertGreaterEqual(len(Counter(line[:2] for line in chinese_lines)), 25)
+        sentence_text = "".join(chinese_lines)
+        self.assertEqual(
+            [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text],
+            [],
+        )
+
+        curated = _vocabulary_breakdown(26, "尺码", "size code", "clothing size")
+        self.assertEqual(curated[-1], {"chinese": "尺码", "english": "clothing size"})
+
+    def test_lesson_twenty_seven_preview_and_content_quality(self) -> None:
+        approvals = {
+            "approved_for_ten": True,
+            "approved_for_eleven": True,
+            "approved_for_twelve": True,
+            "approved_for_thirteen": True,
+            "approved_for_fourteen": True,
+            "approved_for_fifteen": True,
+            "approved_for_sixteen": True,
+            "approved_for_seventeen": True,
+            "approved_for_eighteen": True,
+            "approved_for_nineteen": True,
+            "approved_for_twenty": True,
+            "approved_for_twenty_one": True,
+            "approved_for_twenty_two": True,
+            "approved_for_twenty_three": True,
+            "approved_for_twenty_four": True,
+            "approved_for_twenty_five": True,
+            "approved_for_twenty_six": True,
+            "approved_for_twenty_seven": True,
+            "lesson_sixteen_preview": True,
+            "lesson_seventeen_preview": True,
+            "lesson_eighteen_preview": True,
+            "lesson_nineteen_preview": True,
+            "lesson_twenty_preview": True,
+            "lesson_twenty_one_preview": True,
+            "lesson_twenty_two_preview": True,
+            "lesson_twenty_three_preview": True,
+            "lesson_twenty_four_preview": True,
+            "lesson_twenty_five_preview": True,
+            "lesson_twenty_six_preview": True,
+        }
+        with self.assertRaises(PermissionError):
+            generate_lessons(27, **approvals)
+
+        lesson = generate_lessons(27, lesson_twenty_seven_preview=True, **approvals)[-1]
+        self.assertEqual(len(lesson.vocabulary), 25)
+        self.assertEqual(len(lesson.sentences), 60)
+        self.assertEqual(len(lesson.dialogue), 20)
+        self.assertIsNotNone(lesson.story)
+        self.assertEqual(len(lesson.story.lines), 20)
+        self.assertTrue(
+            validate_lessons(
+                generate_lessons(27, lesson_twenty_seven_preview=True, **approvals)
+            ).passed
+        )
+
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertGreaterEqual(len(Counter(line[:2] for line in chinese_lines)), 25)
+        sentence_text = "".join(chinese_lines)
+        self.assertEqual(
+            [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text],
+            [],
+        )
+
+        curated = _vocabulary_breakdown(27, "你的意思是", "your meaning is", "you mean…")
+        self.assertEqual(curated[-1], {"chinese": "你的意思是", "english": "you mean…"})
+
+    def test_lesson_twenty_eight_preview_and_content_quality(self) -> None:
+        approvals = {
+            "approved_for_ten": True,
+            "approved_for_eleven": True,
+            "approved_for_twelve": True,
+            "approved_for_thirteen": True,
+            "approved_for_fourteen": True,
+            "approved_for_fifteen": True,
+            "approved_for_sixteen": True,
+            "approved_for_seventeen": True,
+            "approved_for_eighteen": True,
+            "approved_for_nineteen": True,
+            "approved_for_twenty": True,
+            "approved_for_twenty_one": True,
+            "approved_for_twenty_two": True,
+            "approved_for_twenty_three": True,
+            "approved_for_twenty_four": True,
+            "approved_for_twenty_five": True,
+            "approved_for_twenty_six": True,
+            "approved_for_twenty_seven": True,
+            "approved_for_twenty_eight": True,
+            "lesson_sixteen_preview": True,
+            "lesson_seventeen_preview": True,
+            "lesson_eighteen_preview": True,
+            "lesson_nineteen_preview": True,
+            "lesson_twenty_preview": True,
+            "lesson_twenty_one_preview": True,
+            "lesson_twenty_two_preview": True,
+            "lesson_twenty_three_preview": True,
+            "lesson_twenty_four_preview": True,
+            "lesson_twenty_five_preview": True,
+            "lesson_twenty_six_preview": True,
+            "lesson_twenty_seven_preview": True,
+        }
+        with self.assertRaises(PermissionError):
+            generate_lessons(28, **approvals)
+
+        lesson = generate_lessons(28, lesson_twenty_eight_preview=True, **approvals)[-1]
+        self.assertEqual(len(lesson.vocabulary), 25)
+        self.assertEqual(len(lesson.sentences), 60)
+        self.assertEqual(len(lesson.dialogue), 20)
+        self.assertIsNotNone(lesson.story)
+        self.assertEqual(len(lesson.story.lines), 20)
+        self.assertTrue(
+            validate_lessons(
+                generate_lessons(28, lesson_twenty_eight_preview=True, **approvals)
+            ).passed
+        )
+
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertGreaterEqual(len(Counter(line[:2] for line in chinese_lines)), 25)
+        sentence_text = "".join(chinese_lines)
+        self.assertEqual(
+            [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text],
+            [],
+        )
+
+        curated = _vocabulary_breakdown(28, "不太喜欢", "not too like", "don’t particularly like")
+        self.assertEqual(curated[-1], {"chinese": "不太喜欢", "english": "don’t particularly like"})
+
+    def test_lesson_twenty_nine_preview_and_content_quality(self) -> None:
+        approvals = {
+            "approved_for_ten": True,
+            "approved_for_eleven": True,
+            "approved_for_twelve": True,
+            "approved_for_thirteen": True,
+            "approved_for_fourteen": True,
+            "approved_for_fifteen": True,
+            "approved_for_sixteen": True,
+            "approved_for_seventeen": True,
+            "approved_for_eighteen": True,
+            "approved_for_nineteen": True,
+            "approved_for_twenty": True,
+            "approved_for_twenty_one": True,
+            "approved_for_twenty_two": True,
+            "approved_for_twenty_three": True,
+            "approved_for_twenty_four": True,
+            "approved_for_twenty_five": True,
+            "approved_for_twenty_six": True,
+            "approved_for_twenty_seven": True,
+            "approved_for_twenty_eight": True,
+            "approved_for_twenty_nine": True,
+            "lesson_sixteen_preview": True,
+            "lesson_seventeen_preview": True,
+            "lesson_eighteen_preview": True,
+            "lesson_nineteen_preview": True,
+            "lesson_twenty_preview": True,
+            "lesson_twenty_one_preview": True,
+            "lesson_twenty_two_preview": True,
+            "lesson_twenty_three_preview": True,
+            "lesson_twenty_four_preview": True,
+            "lesson_twenty_five_preview": True,
+            "lesson_twenty_six_preview": True,
+            "lesson_twenty_seven_preview": True,
+            "lesson_twenty_eight_preview": True,
+        }
+        with self.assertRaises(PermissionError):
+            generate_lessons(29, **approvals)
+
+        lesson = generate_lessons(29, lesson_twenty_nine_preview=True, **approvals)[-1]
+        self.assertEqual(len(lesson.vocabulary), 25)
+        self.assertEqual(len(lesson.sentences), 60)
+        self.assertEqual(len(lesson.dialogue), 20)
+        self.assertIsNotNone(lesson.story)
+        self.assertEqual(len(lesson.story.lines), 20)
+        self.assertTrue(
+            validate_lessons(
+                generate_lessons(29, lesson_twenty_nine_preview=True, **approvals)
+            ).passed
+        )
+
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertGreaterEqual(len(Counter(line[:2] for line in chinese_lines)), 25)
+        sentence_text = "".join(chinese_lines)
+        self.assertEqual(
+            [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text],
+            [],
+        )
+
+        curated = _vocabulary_breakdown(29, "有安全感", "have safety feeling", "feel safe")
+        self.assertEqual(curated[-1], {"chinese": "有安全感", "english": "feel safe / have security"})
+
+    def test_lesson_thirty_preview_and_content_quality(self) -> None:
+        approvals = {
+            "approved_for_ten": True,
+            "approved_for_eleven": True,
+            "approved_for_twelve": True,
+            "approved_for_thirteen": True,
+            "approved_for_fourteen": True,
+            "approved_for_fifteen": True,
+            "approved_for_sixteen": True,
+            "approved_for_seventeen": True,
+            "approved_for_eighteen": True,
+            "approved_for_nineteen": True,
+            "approved_for_twenty": True,
+            "approved_for_twenty_one": True,
+            "approved_for_twenty_two": True,
+            "approved_for_twenty_three": True,
+            "approved_for_twenty_four": True,
+            "approved_for_twenty_five": True,
+            "approved_for_twenty_six": True,
+            "approved_for_twenty_seven": True,
+            "approved_for_twenty_eight": True,
+            "approved_for_twenty_nine": True,
+            "approved_for_thirty": True,
+            "lesson_sixteen_preview": True,
+            "lesson_seventeen_preview": True,
+            "lesson_eighteen_preview": True,
+            "lesson_nineteen_preview": True,
+            "lesson_twenty_preview": True,
+            "lesson_twenty_one_preview": True,
+            "lesson_twenty_two_preview": True,
+            "lesson_twenty_three_preview": True,
+            "lesson_twenty_four_preview": True,
+            "lesson_twenty_five_preview": True,
+            "lesson_twenty_six_preview": True,
+            "lesson_twenty_seven_preview": True,
+            "lesson_twenty_eight_preview": True,
+            "lesson_twenty_nine_preview": True,
+        }
+        with self.assertRaises(PermissionError):
+            generate_lessons(30, **approvals)
+
+        lesson = generate_lessons(30, lesson_thirty_preview=True, **approvals)[-1]
+        self.assertEqual(len(lesson.vocabulary), 25)
+        self.assertEqual(len(lesson.sentences), 60)
+        self.assertEqual(len(lesson.dialogue), 20)
+        self.assertIsNotNone(lesson.story)
+        self.assertEqual(len(lesson.story.lines), 20)
+        self.assertTrue(
+            validate_lessons(
+                generate_lessons(30, lesson_thirty_preview=True, **approvals)
+            ).passed
+        )
+
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertGreaterEqual(len(Counter(line[:2] for line in chinese_lines)), 25)
+        sentence_text = "".join(chinese_lines)
+        self.assertEqual(
+            [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text],
+            [],
+        )
+
+        curated = _vocabulary_breakdown(30, "当自己家一样", "treat as own home same", "make yourself at home")
+        self.assertEqual(curated[-1], {"chinese": "当自己家一样", "english": "make yourself at home"})
+
+    def test_lesson_thirty_one_preview_and_content_quality(self) -> None:
+        approvals = {
+            "approved_for_ten": True,
+            "approved_for_eleven": True,
+            "approved_for_twelve": True,
+            "approved_for_thirteen": True,
+            "approved_for_fourteen": True,
+            "approved_for_fifteen": True,
+            "approved_for_sixteen": True,
+            "approved_for_seventeen": True,
+            "approved_for_eighteen": True,
+            "approved_for_nineteen": True,
+            "approved_for_twenty": True,
+            "approved_for_twenty_one": True,
+            "approved_for_twenty_two": True,
+            "approved_for_twenty_three": True,
+            "approved_for_twenty_four": True,
+            "approved_for_twenty_five": True,
+            "approved_for_twenty_six": True,
+            "approved_for_twenty_seven": True,
+            "approved_for_twenty_eight": True,
+            "approved_for_twenty_nine": True,
+            "approved_for_thirty": True,
+            "approved_for_thirty_one": True,
+            "lesson_sixteen_preview": True,
+            "lesson_seventeen_preview": True,
+            "lesson_eighteen_preview": True,
+            "lesson_nineteen_preview": True,
+            "lesson_twenty_preview": True,
+            "lesson_twenty_one_preview": True,
+            "lesson_twenty_two_preview": True,
+            "lesson_twenty_three_preview": True,
+            "lesson_twenty_four_preview": True,
+            "lesson_twenty_five_preview": True,
+            "lesson_twenty_six_preview": True,
+            "lesson_twenty_seven_preview": True,
+            "lesson_twenty_eight_preview": True,
+            "lesson_twenty_nine_preview": True,
+            "lesson_thirty_preview": True,
+        }
+        with self.assertRaises(PermissionError):
+            generate_lessons(31, **approvals)
+
+        lesson = generate_lessons(31, lesson_thirty_one_preview=True, **approvals)[-1]
+        self.assertEqual(len(lesson.vocabulary), 25)
+        self.assertEqual(len(lesson.sentences), 60)
+        self.assertEqual(len(lesson.dialogue), 20)
+        self.assertIsNotNone(lesson.story)
+        self.assertEqual(len(lesson.story.lines), 20)
+        self.assertTrue(
+            validate_lessons(
+                generate_lessons(31, lesson_thirty_one_preview=True, **approvals)
+            ).passed
+        )
+
+        chinese_lines = [line.chinese for line in lesson.sentences]
+        self.assertEqual(len(chinese_lines), len(set(chinese_lines)))
+        self.assertGreaterEqual(len(Counter(line[:2] for line in chinese_lines)), 25)
+        sentence_text = "".join(chinese_lines)
+        self.assertEqual(
+            [item.chinese for item in lesson.vocabulary if item.chinese not in sentence_text],
+            [],
+        )
+
+        curated = _vocabulary_breakdown(31, "回想起来", "think back rise", "thinking back on it")
+        self.assertEqual(curated[-1], {"chinese": "回想起来", "english": "thinking back on it"})
 
 
 if __name__ == "__main__":
